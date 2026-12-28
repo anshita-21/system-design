@@ -371,6 +371,110 @@ graph TD
 
 🎯 **Interview Tip:** Consistent hashing appears in "Design a distributed cache" or "Design a key-value store" problems. Say "I'd use consistent hashing for sharding" and explain why (minimal remapping on node changes). This quickly shows system design experience. **But if you list Redis on your résumé, expect "how does Redis Cluster shard?". The expected answer is "16384 slots, CRC16, slots migrate individually." If you answer "consistent hashing ring", it sounds like you never operated it.**
 
+
+# Consistent Hashing
+
+## 1. What is Consistent Hashing?
+
+Consistent Hashing is a technique used in distributed systems to distribute data across multiple servers.
+
+Its main purpose is to minimize data movement when a server is added or removed.
+
+## 2. Why do we need it?
+
+Suppose we have 3 servers: A, B and C.
+
+Using normal hashing:
+
+```java
+server = hash(key) % 3;
+```
+
+Now, suppose we add another server D.
+
+```java
+server = hash(key) % 4;
+```
+
+The problem is that many keys get mapped to different servers, requiring a lot of data redistribution.
+
+Consistent hashing solves this problem.
+
+## 3. How does Consistent Hashing work?
+
+It uses a circular structure called a **Hash Ring**.
+
+1. Both servers and data keys are mapped onto the ring using a hash function.
+2. Each key is assigned to the first server found while moving clockwise.
+3. When a server is added or removed, only a small portion of keys need to be redistributed.
+
+### Example
+
+Suppose we have three servers:
+
+- Server A
+- Server B
+- Server C
+
+A user key is hashed onto the ring.
+
+We move clockwise from that key until we find the next server.
+
+That server stores the user's data.
+
+## 4. What happens when a server is added?
+
+Suppose Server D is added.
+
+- D is assigned a position on the hash ring.
+- Keys that previously belonged to the next clockwise server may now belong to D.
+- Other keys remain on their existing servers.
+
+Therefore, only a small portion of data needs to move.
+
+The same principle applies when a server is removed.
+
+## 5. What are Virtual Nodes?
+
+Sometimes servers are not distributed evenly around the hash ring.
+
+This can cause uneven data distribution and load imbalance.
+
+To solve this, we create multiple virtual nodes for each physical server.
+
+Example:
+
+- Server A → A1, A2, A3
+- Server B → B1, B2, B3
+- Server C → C1, C2, C3
+
+Virtual nodes improve load distribution and balance.
+
+## 6. Advantages
+
+- Minimizes data redistribution.
+- Makes adding and removing servers easier.
+- Improves scalability.
+- Virtual nodes help balance the load.
+
+## 7. Where is it used?
+
+- Distributed caching systems.
+- Distributed databases.
+- Load distribution systems.
+
+Note: Redis Cluster uses hash slots (16,384 slots) rather than a basic consistent-hashing ring.
+
+## 8. Interview Answer
+
+"Consistent hashing is a technique used in distributed systems to distribute keys across multiple servers. It maps both servers and keys onto a hash ring. Each key is assigned to the next server in the clockwise direction. When a server is added or removed, only a small portion of keys need to be redistributed, making the system scalable and efficient."
+
+## 9. Remember
+
+- Hash Ring → Circular structure.
+- Minimal Redistribution → Less data movement.
+- Virtual Nodes → Better load balancing.
+
 ---
 
 </details>
