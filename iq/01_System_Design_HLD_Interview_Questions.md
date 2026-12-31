@@ -624,7 +624,7 @@ graph LR
     class D db
 ```
 
-| # | Level | What happens to Priya's request | What it saves |
+| # | Level | What happens to anshita request | What it saves |
 |---|---|---|---|
 | 1 | **Browser / app** | The product photos, logo and JS files are already on her phone from yesterday. They have a long `max-age` and a version in the file name (`app.v42.js`). Nothing goes over the network for them. | The whole trip, for static files |
 | 2 | **CDN** | `GET /products/123` is the same for every user, so the Mumbai edge has it cached for **30 s**. Lakhs of users in Mumbai get it from the edge. The origin sees about **one request per 30 s** from that edge. | Almost all public read traffic |
