@@ -865,7 +865,7 @@ A change creates a **new URL**, so there is never a stale copy to purge.
 
 <!-- -->
 <details>
-<summary>Answer</summary>
+<summary>Answer and also read: https://chatgpt.com/share/6b37292c-a78c-83e8-b682-a2105e4bcaac?ogimg=plain </summary>
 
 **Answer:**
 
