@@ -983,9 +983,16 @@ graph LR
 
 <!-- -->
 <details>
-<summary>Answer</summary>
+<summary>Answer must read:https://chatgpt.com/share/6b377e31-9f8c-83ee-9c0c-9b80a9008aba?ogimg=plain   </summary>
 
 **Answer:**
+
+The main challenge here is concurrency. Multiple users might try to book the same seat simultaneously.
+At the database level, I would use an atomic conditional update or locking to ensure only one user successfully reserves the seat.
+For high-traffic scenarios like flash sales, I would introduce Redis for fast atomic reservations and reduce database load.
+I would temporarily hold the reservation while the user completes payment. If payment fails or the reservation expires, I would release the inventory.
+For asynchronous order processing, I would use Kafka with the transactional outbox pattern and idempotent consumers.
+Finally, I would enforce database constraints to ensure correctness even if Redis or Kafka fails.
 
 **The bug is "check, then act".** Two requests read "1 left" at the same time. Both pass the check. Both write. You sell one item twice.
 
