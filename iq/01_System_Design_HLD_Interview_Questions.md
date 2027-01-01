@@ -562,7 +562,7 @@ Is it large binary/blob data?                   → S3 / Blob storage
 |-----------|---------|-----|
 | Core business entities (loans, users, orders) | PostgreSQL | ACID, complex queries |
 | Session / tokens | Redis | Sub-ms, TTL-based expiry |
-| Search / full-text | Elasticsearch | Inverted index, relevance scoring |
+| Search / full-text | Elasticsearch (https://chatgpt.com/share/6b37292c-a78c-83e8-b682-a2105e4bcaac?ogimg=plain)| Inverted index, relevance scoring |
 | Audit logs / events | Cassandra / DynamoDB | Append-only, time-series, massive scale |
 | Media files | S3 | Cheap, durable blob storage |
 | Analytics | Redshift / BigQuery | Columnar, petabyte-scale aggregations |
