@@ -583,7 +583,7 @@ Is it large binary/blob data?                   → S3 / Blob storage
 
 <!-- -->
 <details>
-<summary>Answer</summary>
+<summary>Answer and also read: https://chatgpt.com/share/6b3728a0-d770-83ec-87ef-10f630160b10?ogimg=plain</summary>
 
 **Answer:**
 I would use multiple caching layers depending on the type of data. Browser caching and CDN for static content, and Redis as a distributed cache for frequently accessed application data. I would use the Cache-Aside pattern, where the application checks Redis first and queries the database only on a cache miss. I would also use TTL (Time To Live), which means cached data automatically expires after a specified time. and cache invalidation (Removing outdated cached data) to prevent stale data.
