@@ -316,7 +316,7 @@ The best answer mentions both: *"S3 used to be the textbook eventual-consistency
 
 <!-- -->
 <details>
-<summary>Answer</summary>
+<summary>Answer also read: https://chatgpt.com/share/6b340cee-9744-83e8-90ec-2e305781dabf?ogimg=plain</summary>
 
 **Answer:**
 
